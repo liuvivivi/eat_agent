@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm install *)",
+      "Bash(npm run *)",
+      "Bash(.venv/Scripts/python.exe -c \"from app.main import app; print\\('IMPORT_OK, routes:', len\\(app.routes\\)\\)\")",
+      "Bash(curl -s --retry 15 --retry-delay 1 --retry-connrefused http://127.0.0.1:8000/api/health)",
+      "Bash(curl -s http://127.0.0.1:8000/api/personas)",
+      "Bash(curl -s -X POST http://127.0.0.1:8000/api/conversations -H \"Content-Type: application/json\" -d '{\"persona_id\":\"coder\"}')",
+      "Bash(curl -s -o /dev/null -w \"http_status=%{http_code}\\\\n\" -X POST http://127.0.0.1:8000/api/conversations -H \"Content-Type: application/json\" -d '{\"persona_id\":\"nope\"}')",
+      "Bash(curl -s http://127.0.0.1:8000/api/conversations/1/messages)",
+      "Bash(curl -s -w \"\\\\nhttp_status=%{http_code}\\\\n\" -X POST http://127.0.0.1:8000/api/conversations/1/messages -H \"Content-Type: application/json\" -d '{\"content\":\"你好\"}')",
+      "Bash(curl -s -w \"\\\\nhttp_status=%{http_code}\\\\n\" -X POST http://127.0.0.1:8000/api/conversations/1/messages -H \"Content-Type: application/json\" -d '{\"content\":\"hello\"}')"
+    ]
+  }
+}
